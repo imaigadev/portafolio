@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<script>document.documentElement.className += " js";</script>
+<title>Fernando Nieto — Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+  button, a.btn { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#0a0a0b; --bg2:#111113; --card:#161618; --ink:#f5f2ec; --muted:#a49e94;
+    --accent:#ff4d00; --accent2:#ff8a3d; --line:#2a2a2d;
+    --shadow:0 30px 60px -25px rgba(0,0,0,.85);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif;overflow-x:clip;
+    -webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  .serif{font-family:"Newsreader",serif;font-style:italic;font-weight:600}
+
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;
+    background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  #cursor{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;
+    background:var(--accent);pointer-events:none;z-index:90;mix-blend-mode:screen;
+    transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s;opacity:0}
+  #cursor.big{width:56px;height:56px;opacity:.85}
+  @media(hover:none){#cursor{display:none}}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:70;
+    background:linear-gradient(180deg,rgba(10,10,11,.88),rgba(10,10,11,0))}
+  .nav-in{display:flex;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;
+    letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+  .logo svg{width:36px;height:36px;flex:none}
+  .logo .draw{stroke:var(--accent);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:220;stroke-dashoffset:220;animation:draw 1.6s .2s ease forwards}
+  .logo .ring{stroke:#3a3a3e;stroke-width:3;fill:none}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .nav-links{margin-left:auto;display:flex;gap:2px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.9rem;padding:10px 13px;border-radius:999px;
+    color:var(--muted);transition:color .3s,background .3s}
+  .nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+  .nav-links a.cta{background:var(--accent);color:#fff;font-weight:800}
+  .nav-links a.cta:hover{background:var(--accent2)}
+  @media(max-width:680px){
+    .wrap{padding:0 16px}
+    .nav-in{gap:6px;padding-top:14px;padding-bottom:14px}
+    .logo span{display:none}
+    .logo svg{width:30px;height:30px}
+    .nav-links{gap:0}
+    .nav-links a{padding:7px 5px;font-size:.74rem;white-space:nowrap}
+  }
+
+  header{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    padding:130px 0 0;overflow:hidden;
+    background:radial-gradient(1100px 560px at 78% 88%,rgba(255,77,0,.20),transparent 60%),
+               radial-gradient(800px 480px at 8% 0%,rgba(255,138,61,.10),transparent 55%),var(--bg)}
+  #wave{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+  .hero-in{position:relative;z-index:2;width:100%}
+  .hello{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);padding:8px 16px;border-radius:999px;
+    font-weight:600;font-size:.88rem;color:var(--muted)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#5d9b4a;flex:none;
+    box-shadow:0 0 0 0 rgba(93,155,74,.5);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(93,155,74,0)}100%{box-shadow:0 0 0 0 rgba(93,155,74,0)}}
+  h1{margin:30px 0 0;font-size:clamp(3.6rem,12.5vw,10.5rem);line-height:.9;font-weight:850;
+    letter-spacing:-.02em;text-transform:uppercase;font-stretch:118%}
+  h1 .row{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+  h1 .row>span{display:inline-block;transform:translateY(112%);
+    animation:rise 1s cubic-bezier(.22,1,.36,1) forwards}
+  h1 .row:nth-child(2)>span{animation-delay:.15s}
+  h1 .row:nth-child(3)>span{animation-delay:.3s}
+  @keyframes rise{to{transform:translateY(0)}}
+  h1 .ghost{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  h1 .per{color:var(--accent)}
+  h1 .serif{text-transform:none;font-stretch:100%;letter-spacing:0;color:var(--accent2)}
+  .hero-sub{max-width:600px;font-size:clamp(1.05rem,2.3vw,1.28rem);line-height:1.6;
+    color:var(--muted);margin:30px 0 0}
+  .hero-sub strong{color:var(--ink)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;
+    padding:14px 27px;border-radius:999px;border:1.5px solid var(--ink);cursor:pointer;font:inherit;
+    transition:background .3s,color .3s,border-color .3s;will-change:transform}
+  .btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.solid:hover{background:var(--accent2);border-color:var(--accent2)}
+  .btn.ghost{background:rgba(255,255,255,.03);color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--ink)}
+  .hero-meta{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:14px 44px;
+    margin-top:auto;padding-top:56px;padding-bottom:30px;width:100%;border-top:1px solid rgba(255,255,255,.08)}
+  .hero-meta div b{display:block;font-size:1.25rem;font-weight:850}
+  .hero-meta div span{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.12em}
+  .scroll-hint{position:absolute;right:26px;bottom:110px;z-index:2;color:var(--muted);
+    writing-mode:vertical-rl;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;
+    animation:hint 2.2s ease-in-out infinite}
+  @keyframes hint{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(10px);opacity:1}}
+  @media(max-width:760px){.scroll-hint{display:none} header{padding-top:110px}}
+
+  .marquee-clip{overflow:hidden;padding:18px 0 10px;margin:-6px 0}
+  .marquee{background:var(--accent);color:#fff;transform:rotate(-1.4deg);width:104%;margin-left:-2%;
+    padding:14px 0;overflow:hidden;white-space:nowrap;font-weight:850;text-transform:uppercase;
+    letter-spacing:.05em;font-size:1.05rem;margin-top:10px;margin-bottom:6px;box-shadow:var(--shadow)}
+  .marquee .track{display:inline-block;animation:scroll 24s linear infinite}
+  .marquee span{margin:0 20px}
+  .marquee i{font-style:normal;opacity:.65}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  main{overflow-x:clip}
+  section{padding:110px 0 10px}
+  .sec-head{margin-bottom:20px}
+  .sec-head .kick{color:var(--accent);font-weight:800;text-transform:uppercase;
+    letter-spacing:.28em;font-size:.78rem;display:flex;align-items:center;gap:14px}
+  .sec-head .kick::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sec-head h2{font-size:clamp(2.5rem,6.5vw,4.6rem);margin:16px 0 0;font-weight:850;
+    letter-spacing:-.02em;line-height:1;text-transform:uppercase;font-stretch:112%}
+  .sec-head h2 .serif{text-transform:none;color:var(--accent2);font-stretch:100%}
+  .sec-head p{color:var(--muted);font-size:1.05rem;margin:14px 0 0;max-width:560px;line-height:1.6}
+
+  .proj{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+    padding:58px 0;border-bottom:1px solid var(--line)}
+  .proj:nth-child(even) .proj-txt{order:2}
+  @media(max-width:860px){.proj{grid-template-columns:1fr;gap:26px;padding:44px 0}
+    .proj:nth-child(even) .proj-txt{order:0}}
+  .proj .num{font-family:"Newsreader",serif;font-style:italic;color:var(--muted);font-size:1.05rem}
+  .proj h3{margin:8px 0 0;font-size:clamp(2.3rem,5.6vw,4.1rem);font-weight:400;line-height:1.04;
+    font-family:"Newsreader",serif;letter-spacing:-.01em;transition:color .35s}
+  .proj:hover h3{color:var(--accent2)}
+  .proj p{color:var(--muted);line-height:1.68;font-size:1.05rem;margin:18px 0 0;max-width:520px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tag{font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:999px}
+  .status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:800;
+    font-size:.88rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);
+    animation:pulse 2s infinite}
+  .visual{height:330px;border-radius:22px;position:relative;overflow:hidden;display:grid;
+    place-items:center;box-shadow:var(--shadow);will-change:transform}
+  .visual::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+  .v1{background:radial-gradient(600px 320px at 80% 0%,rgba(255,138,61,.55),transparent 60%),
+    linear-gradient(140deg,#3a1602,#8a3405)}
+  .v2{background:radial-gradient(600px 320px at 15% 0%,rgba(190,220,140,.35),transparent 60%),
+    linear-gradient(140deg,#1c2a12,#42592a)}
+  .v3{background:radial-gradient(600px 320px at 85% 10%,rgba(160,140,255,.4),transparent 60%),
+    linear-gradient(140deg,#17142e,#3d3478)}
+  .v4{background:radial-gradient(600px 320px at 20% 0%,rgba(255,190,120,.5),transparent 60%),
+    linear-gradient(140deg,#571f00,#c24e04)}
+  .mock{width:min(78%,420px);background:rgba(16,16,18,.92);border:1px solid rgba(255,255,255,.14);
+    border-radius:16px;padding:18px;position:relative;z-index:2;
+    box-shadow:0 26px 44px -18px rgba(0,0,0,.75);animation:floaty 5.5s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-11px) rotate(.6deg)}}
+  .mock .bar{display:flex;gap:6px;margin-bottom:13px}
+  .mock .bar i{width:10px;height:10px;border-radius:50%;background:#333338}
+  .mock .bar i:first-child{background:var(--accent)}
+  .mock .line{height:11px;border-radius:6px;background:#26262a;margin:8px 0}
+  .mock .line.w60{width:60%}.mock .line.w40{width:40%}
+  .mock .pill{display:inline-block;background:var(--accent);color:#fff;font-size:.78rem;font-weight:800;
+    padding:7px 14px;border-radius:999px;margin-top:9px}
+  .mock .chat{background:#232327;border-radius:12px 12px 12px 3px;padding:9px 12px;
+    font-size:.86rem;margin:7px 0;max-width:88%;line-height:1.45}
+  .mock .chat.me{background:var(--accent);color:#fff;border-radius:12px 12px 3px 12px;margin-left:auto}
+  .mock .big{font-size:1.55rem;font-weight:850;line-height:1.15}
+  .mock .big .serif{color:var(--accent2)}
+
+  .stage{position:relative;height:560px;margin-top:34px;border-radius:26px;overflow:hidden;
+    background:radial-gradient(800px 420px at 50% 110%,rgba(255,77,0,.22),transparent 62%),var(--bg2);
+    border:1px solid var(--line);perspective:1100px}
+  .fcard{position:absolute;width:196px;padding:18px;border-radius:16px;color:#14100c;
+    box-shadow:0 34px 50px -20px rgba(0,0,0,.8);will-change:transform}
+  .fcard b{display:block;font-size:1.06rem;line-height:1.25}
+  .fcard span{font-size:.82rem;opacity:.72;line-height:1.45;display:block;margin-top:6px}
+  .fcard .ic{font-size:1.5rem;display:block;margin-bottom:10px}
+  .fc1{background:#f5efe4;left:6%;top:12%;transform:rotate(-7deg)}
+  .fc2{background:var(--accent);color:#fff;left:31%;top:34%;transform:rotate(4deg);z-index:3}
+  .fc3{background:#1d1d20;color:var(--ink);border:1px solid var(--line);right:27%;top:9%;transform:rotate(6deg)}
+  .fc4{background:#f0c98f;right:5%;top:38%;transform:rotate(-5deg)}
+  .fc5{background:#26262b;color:var(--ink);border:1px solid var(--line);left:17%;bottom:9%;transform:rotate(3deg)}
+  .fc6{background:#fff7ea;right:16%;bottom:7%;transform:rotate(-3deg);z-index:2}
+  .stage .stage-label{position:absolute;left:50%;top:24px;transform:translateX(-50%);
+    color:var(--muted);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
+  @media(max-width:760px){
+    .stage{height:640px}
+    .fcard{width:158px;padding:14px}
+    .fc1{left:4%;top:9%}.fc2{left:38%;top:30%}.fc3{right:4%;top:8%}
+    .fc4{right:3%;top:47%}.fc5{left:5%;bottom:16%}.fc6{right:12%;bottom:4%}
+  }
+
+  .statement{font-size:clamp(1.7rem,4.4vw,3rem);line-height:1.32;font-weight:650;
+    letter-spacing:-.01em;max-width:980px;margin:26px 0 0}
+  .statement .w{opacity:.14;transition:opacity .25s}
+  .statement .hl{color:var(--accent2)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:52px}
+  @media(max-width:860px){.facts{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.facts{grid-template-columns:1fr}}
+  .fact{background:var(--bg2);padding:24px;transition:background .35s}
+  .fact:hover{background:#1a130c}
+  .fact span{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.16em}
+  .fact b{display:block;margin-top:9px;font-size:1.18rem;font-weight:800}
+  .skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:38px}
+  .skill{border:1.5px solid var(--line);padding:10px 17px;border-radius:999px;font-weight:650;
+    cursor:default;transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+  .skill:hover{background:var(--accent);border-color:var(--accent);color:#fff;
+    transform:translateY(-3px) rotate(-1.5deg)}
+
+  .svc-row{display:grid;grid-template-columns:90px 1fr 1.1fr;gap:30px;align-items:center;
+    padding:40px 22px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;
+    transition:color .35s}
+  .svc-row::before{content:"";position:absolute;inset:0;background:var(--accent);
+    transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+  .svc-row:hover::before{transform:scaleY(1)}
+  .svc-row>*{position:relative;z-index:1}
+  .svc-row:hover{color:#fff}
+  .svc-row .num{font-family:"Newsreader",serif;font-style:italic;font-size:2.1rem;color:var(--accent)}
+  .svc-row:hover .num{color:#fff}
+  .svc-row h3{margin:0;font-size:clamp(1.6rem,3.6vw,2.5rem);font-weight:850;
+    text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+  .svc-row ul{margin:0;padding:0;list-style:none;color:var(--muted);line-height:1.95;font-size:1rem}
+  .svc-row:hover ul{color:rgba(255,255,255,.88)}
+  .svc-row li::before{content:"— ";color:var(--accent);font-weight:800}
+  .svc-row:hover li::before{color:#fff}
+  @media(max-width:820px){.svc-row{grid-template-columns:56px 1fr;gap:16px;padding:32px 14px}
+    .svc-row ul{grid-column:2}}
+
+  .contact{position:relative;text-align:left;padding:120px 0 30px;overflow:hidden}
+  .contact .glow{position:absolute;inset:auto -10% -55% -10%;height:80%;pointer-events:none;
+    background:radial-gradient(60% 100% at 50% 100%,rgba(255,77,0,.34),transparent 70%)}
+  .contact h2{font-size:clamp(3.4rem,13vw,11rem);margin:0;font-weight:900;line-height:.92;
+    text-transform:uppercase;letter-spacing:-.02em;color:var(--accent);font-stretch:120%;
+    position:relative;z-index:1}
+  .contact h2 .row{display:block;overflow:hidden}
+  .contact h2 .row>span{display:inline-block}
+  .contact p{color:var(--muted);font-size:1.12rem;max-width:560px;line-height:1.65;
+    margin:28px 0 34px;position:relative;z-index:1}
+  .contact .hero-cta{margin-top:0;position:relative;z-index:1}
+  footer{border-top:1px solid var(--line);margin-top:80px;padding:28px 0 42px;color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.92rem}
+
+  html.js .reveal{opacity:0;transform:translateY(38px);
+    transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+  html.js .reveal.in{opacity:1;transform:translateY(0)}
+  html.js .reveal.l{transform:translateX(-46px)}
+  html.js .reveal.r{transform:translateX(46px)}
+  html.js .reveal.l.in,html.js .reveal.r.in{transform:translateX(0)}
+  .particle{position:fixed;pointer-events:none;z-index:95;font-size:15px;
+    animation:burst .85s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.4) rotate(120deg);opacity:0}}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+    html{scroll-behavior:auto}
+    .reveal,.statement .w{opacity:1!important;transform:none!important}
+    h1 .row>span{transform:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Fernando Nieto, inicio">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="ring" cx="50" cy="50" r="44"/>
+        <path class="draw" d="M38 78 V26 h30 M38 50 h22"/>
+      </svg>
+      <span>Fernando&nbsp;Nieto</span>
+    </a>
+    <div class="nav-links">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#servicios">Servicios</a>
+      <a class="cta" href="#contacto">Contacto ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <span class="hello"><span class="dot"></span> Hola, soy Fernando — CDMX / Edomex</span>
+    <h1>
+      <span class="row"><span>Fernando</span></span>
+      <span class="row"><span class="ghost">Nieto</span><span class="per">.</span></span>
+      <span class="row"><span class="serif">construye y se mueve</span></span>
+    </h1>
+    <p class="hero-sub">Estudiante del <strong>CECyT 9</strong> que construye cosas para la web:
+      plataformas de <strong>reservas para negocios</strong>, asistentes por WhatsApp y páginas
+      que se mueven bonito. También sé de <strong>trámites vehiculares</strong> como pocos.</p>
+    <div class="hero-cta">
+      <a class="btn solid magnetic" href="#proyectos">Ver proyectos ↓</a>
+      <a class="btn ghost magnetic" href="#contacto">Trabajemos juntos</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Desliza — hay más ↓</div>
+  <div class="wrap hero-meta">
+    <div><b>CECyT 9 · IPN</b><span>Escuela</span></div>
+    <div><b>Morrow Den 2</b><span>Proyecto actual</span></div>
+    <div><b>CDMX / Edomex</b><span>Zona</span></div>
+    <div><b>Abierto a proyectos</b><span>Estado</span></div>
+  </div>
+</header>
+
+<div class="marquee-clip"><div class="marquee" aria-hidden="true">
+  <div class="track" id="marqueeTrack"></div>
+</div></div>
+
+<main class="wrap">
+  <section id="proyectos">
+    <div class="sec-head reveal">
+      <span class="kick">Trabajo seleccionado</span>
+      <h2>Proyectos <span class="serif">recientes</span></h2>
+      <p>Lo que he estado construyendo últimamente, sin prometer de más.</p>
+    </div>
+
+    <article class="proj">
+      <div class="proj-txt reveal l">
+        <span class="num">( 01 )</span>
+        <h3>Morrow Den 2</h3>
+        <p>Plataforma de reservas para negocios como barberías: panel para gestionar citas y un
+           asistente de WhatsApp con IA — hoy simulado — que agenda directamente en el panel.
+           La conexión real de WhatsApp es el siguiente paso.</p>
+        <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">Workers AI</span><span class="tag">WhatsApp</span></div>
+        <span class="status">En construcción</span>
+      </div>
+      <div class="visual v1 reveal r">
+        <div class="mock">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="chat">Hola, quiero un corte el sábado 💈</div>
+          <div class="chat me">¡Claro! Tengo 11:00 o 12:30, ¿cuál te queda?</div>
+          <span class="pill">Reserva confirmada ✓</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-txt reveal r">
+        <span class="num">( 02 )</span>
+        <h3>Trámites vehiculares</h3>
+        <p>Dominio de los procedimientos electrónicos de control vehicular: citas de verificación,
+           reemplacamiento, cambio de placas, alta de vehículos nuevos y usados, y reposición
+           de tarjeta de circulación.</p>
+        <div class="tags"><span class="tag">Edomex</span><span class="tag">CDMX</span><span class="tag">Gestión</span></div>
+        <span class="status">Servicio activo</span>
+      </div>
+      <div class="visual v2 reveal l">
+        <div class="mock">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="big">Verificación <span class="serif">sin filas</span></div>
+          <div class="line"></div><div class="line w60"></div>
+          <span class="pill">Cita agendada ✓</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-txt reveal l">
+        <span class="num">( 03 )</span>
+        <h3>Mi rincón en internet</h3>
+        <p>Dominio propio en Cloudflare para montar mis proyectos y experimentar con Workers.
+           Está en configuración: faltan los nameservers para que quede activo.</p>
+        <div class="tags"><span class="tag">Dominio propio</span><span class="tag">Cloudflare</span><span class="tag">DNS</span></div>
+        <span class="status">En configuración</span>
+      </div>
+      <div class="visual v3 reveal r">
+        <div class="mock">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="big">poyoyiz<span class="serif">.dpdns.org</span></div>
+          <div class="line w60"></div><div class="line w40"></div>
+          <span class="pill">Cloudflare ⚡</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-txt reveal r">
+        <span class="num">( 04 )</span>
+        <h3>Este portafolio</h3>
+        <p>Portada cinematográfica oscura con ola de partículas, tarjetas flotantes en 3D,
+           composición editorial y microinteracciones para que se sienta premium al moverse.</p>
+        <div class="tags"><span class="tag">Diseño web</span><span class="tag">Animación</span><span class="tag">Microinteracciones</span></div>
+        <span class="status">Recién estrenado</span>
+      </div>
+      <div class="visual v4 reveal l">
+        <div class="mock">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="big">Fernando <span class="serif">Nieto</span> ✦</div>
+          <div class="line"></div><div class="line w40"></div>
+          <span class="pill">Estás aquí 🐧</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="en-movimiento">
+    <div class="sec-head reveal">
+      <span class="kick">En movimiento</span>
+      <h2>Todo <span class="serif">flota</span></h2>
+      <p>Mueve el cursor (o toca y arrastra) y las tarjetas responden en 3D.</p>
+    </div>
+    <div class="stage reveal" id="stage">
+      <span class="stage-label">— Fernando Nieto · 2026 —</span>
+      <div class="fcard fc1" data-depth="26"><span class="ic">💈</span><b>Reservas para barberías</b><span>Citas sin perder clientes por WhatsApp.</span></div>
+      <div class="fcard fc2" data-depth="44"><span class="ic">🤖</span><b>WhatsApp con IA</b><span>Un asistente que agenda solo en tu panel.</span></div>
+      <div class="fcard fc3" data-depth="18"><span class="ic">🚗</span><b>Trámites vehiculares</b><span>Verificación, placas y altas en Edomex y CDMX.</span></div>
+      <div class="fcard fc4" data-depth="34"><span class="ic">⚡</span><b>Cloudflare Workers</b><span>Backend rápido sin servidor que mantener.</span></div>
+      <div class="fcard fc5" data-depth="22"><span class="ic">🎬</span><b>Diseño que se mueve</b><span>Microinteracciones que se sienten premium.</span></div>
+      <div class="fcard fc6" data-depth="38"><span class="ic">🐧</span><b>Mecha-Poyoyiz</b><span>La mascota oficial. Armadura roja, guante sónico.</span></div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="sec-head reveal">
+      <span class="kick">Sobre mí</span>
+      <h2>Sin <span class="serif">humo</span></h2>
+    </div>
+    <p class="statement" id="statement">Soy Fernando Emiliano Nieto Cambron, estudiante del CECyT 9 del IPN. Me gusta convertir ideas en cosas que funcionan: una plataforma de reservas para que una barbería deje de perder citas, un asistente que contesta por WhatsApp, o una página que simplemente se siente bien. Fuera de la pantalla: cine de superhéroes, ajedrez y música a todo volumen.</p>
+    <div class="facts reveal">
+      <div class="fact"><span>Escuela</span><b>CECyT 9 · IPN</b></div>
+      <div class="fact"><span>Zona</span><b>CDMX / Estado de México</b></div>
+      <div class="fact"><span>Proyecto actual</span><b>Morrow Den 2</b></div>
+      <div class="fact"><span>Especialidad secreta</span><b>Trámites vehiculares</b></div>
+      <div class="fact"><span>Mascota</span><b>Mecha-Poyoyiz 🐧⚡</b></div>
+      <div class="fact"><span>Estado</span><b>Abierto a proyectos</b></div>
+    </div>
+    <div class="skills reveal">
+      <span class="skill">Cloudflare Workers</span><span class="skill">Workers AI</span>
+      <span class="skill">Bots de WhatsApp</span><span class="skill">Diseño web</span>
+      <span class="skill">Microinteracciones</span><span class="skill">Trámites Edomex/CDMX</span>
+      <span class="skill">Ajedrez ♟️</span>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="sec-head reveal">
+      <span class="kick">Servicios</span>
+      <h2>En qué te puedo <span class="serif">ayudar</span></h2>
+    </div>
+    <div class="svc-row reveal">
+      <span class="num">01</span>
+      <h3>Reservas para tu negocio</h3>
+      <ul>
+        <li>Página de reservas en línea</li>
+        <li>Panel para ver y gestionar citas</li>
+        <li>Asistente por WhatsApp con IA</li>
+      </ul>
+    </div>
+    <div class="svc-row reveal">
+      <span class="num">02</span>
+      <h3>Tu página web</h3>
+      <ul>
+        <li>Portafolios y landings bonitas</li>
+        <li>Animaciones y microinteracciones premium</li>
+        <li>Dominio y hosting en Cloudflare</li>
+      </ul>
+    </div>
+    <div class="svc-row reveal">
+      <span class="num">03</span>
+      <h3>Trámites vehiculares</h3>
+      <ul>
+        <li>Citas de verificación</li>
+        <li>Reemplacamiento y cambio de placas</li>
+        <li>Altas y reposición de tarjeta</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="glow" aria-hidden="true"></div>
+    <h2 class="reveal"><span class="row"><span>Escríbe</span></span><span class="row"><span>me ↗</span></span></h2>
+    <p class="reveal">Si tienes un negocio que necesita reservas, una página que urge renovar
+       o un trámite vehicular que te está dando vueltas, escríbeme.</p>
+    <div class="hero-cta reveal">
+      <a class="btn solid magnetic" href="mailto:nietocambronfernandoemiliano@gmail.com">✉️ Enviar correo</a>
+      <button class="btn ghost magnetic" id="copyBtn" type="button">Copiar mi correo</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Fernando Nieto · Hecho con 🐧 y mucho café</span>
+    <span>CECyT 9 · CDMX / Edomex</span>
+  </footer>
+</main>
+
+<script>
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  var words = ["Reservas en línea","WhatsApp con IA","Diseño web","Cloudflare Workers","Trámites vehiculares","Microinteracciones"];
+  var chunk = words.map(function(w){return "<span>"+w+"</span><i>✦</i>"}).join("");
+  document.getElementById("marqueeTrack").innerHTML = chunk + chunk;
+
+  var bar = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    statementWords();
+  }
+  addEventListener("scroll", onScroll, {passive:true});
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.1});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  setTimeout(function(){
+    document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
+      if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in");
+    });
+  }, 1600);
+
+  var st = document.getElementById("statement");
+  var hl = {"reservas":1,"WhatsApp,":1,"CECyT":1,"9":1};
+  st.innerHTML = st.textContent.trim().split(/\s+/).map(function(w){
+    return '<span class="w' + (hl[w] ? ' hl' : '') + '">' + w + '</span>';
+  }).join(" ");
+  var stWords = st.querySelectorAll(".w");
+  function statementWords(){
+    var r = st.getBoundingClientRect();
+    var p = (innerHeight * 0.88 - r.top) / (r.height + innerHeight * 0.35);
+    p = Math.max(0, Math.min(1, p));
+    var n = Math.floor(p * stWords.length);
+    stWords.forEach(function(el, i){ el.style.opacity = i < n ? 1 : .14; });
+  }
+  statementWords(); onScroll();
+
+  var cv = document.getElementById("wave"), ctx = cv.getContext("2d");
+  var W, H, mx = -9999, my = -9999, t = 0, heroVisible = true;
+  function sizeCanvas(){
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeCanvas(); addEventListener("resize", sizeCanvas);
+  cv.parentElement.addEventListener("pointermove", function(ev){
+    var r = cv.getBoundingClientRect();
+    mx = ev.clientX - r.left; my = ev.clientY - r.top;
+  });
+  cv.parentElement.addEventListener("pointerleave", function(){ mx = my = -9999; });
+  new IntersectionObserver(function(en){ heroVisible = en[0].isIntersecting; }).observe(cv);
+  function drawWave(){
+    requestAnimationFrame(drawWave);
+    if (!heroVisible || document.hidden) return;
+    t += reduced ? 0 : 0.016;
+    ctx.clearRect(0, 0, W, H);
+    var gap = W < 640 ? 30 : 34;
+    for (var y = gap; y < H; y += gap){
+      for (var x = gap / 2; x < W; x += gap){
+        var wave = Math.sin(x * 0.008 + t * 1.4) * Math.cos(y * 0.01 - t);
+        var lift = wave * 14;
+        var dx = x - mx, dy = (y + lift) - my;
+        var d2 = dx * dx + dy * dy;
+        var boost = d2 < 22000 ? (1 - d2 / 22000) : 0;
+        var base = 0.10 + Math.max(0, wave) * 0.30 + (y / H) * 0.22;
+        var a = Math.min(0.95, base + boost * 0.8);
+        var r = 1.1 + Math.max(0, wave) * 1.5 + boost * 2.6;
+        ctx.beginPath();
+        ctx.arc(x, y + lift - boost * 16, r, 0, 6.2832);
+        ctx.fillStyle = boost > 0.25
+          ? "rgba(255,138,61," + a + ")"
+          : "rgba(255,110,40," + (a * 0.75) + ")";
+        ctx.fill();
+      }
+    }
+  }
+  drawWave();
+
+  if (fine && !reduced){
+    var cur = document.getElementById("cursor");
+    addEventListener("pointermove", function(ev){
+      cur.style.opacity = 1;
+      cur.style.left = ev.clientX + "px";
+      cur.style.top = ev.clientY + "px";
+    });
+    document.querySelectorAll("a,button,.skill,.svc-row,.fcard").forEach(function(el){
+      el.addEventListener("pointerenter", function(){ cur.classList.add("big"); });
+      el.addEventListener("pointerleave", function(){ cur.classList.remove("big"); });
+    });
+    document.querySelectorAll(".magnetic").forEach(function(el){
+      el.addEventListener("pointermove", function(ev){
+        var r = el.getBoundingClientRect();
+        var x = ev.clientX - r.left - r.width / 2;
+        var y = ev.clientY - r.top - r.height / 2;
+        el.style.transform = "translate(" + x * 0.22 + "px," + y * 0.32 + "px)";
+      });
+      el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+    });
+    document.querySelectorAll(".visual").forEach(function(v){
+      v.addEventListener("pointermove", function(ev){
+        var r = v.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - .5;
+        var y = (ev.clientY - r.top) / r.height - .5;
+        v.style.transform = "perspective(950px) rotateX(" + (-y * 6) + "deg) rotateY(" + (x * 6) + "deg)";
+      });
+      v.addEventListener("pointerleave", function(){ v.style.transform = ""; });
+    });
+  }
+
+  var stage = document.getElementById("stage");
+  var fcards = Array.prototype.slice.call(stage.querySelectorAll(".fcard"));
+  var px = 0, py = 0, tx = 0, ty = 0;
+  stage.addEventListener("pointermove", function(ev){
+    var r = stage.getBoundingClientRect();
+    tx = (ev.clientX - r.left) / r.width - .5;
+    ty = (ev.clientY - r.top) / r.height - .5;
+  });
+  stage.addEventListener("pointerleave", function(){ tx = 0; ty = 0; });
+  (function drift(now){
+    requestAnimationFrame(drift);
+    px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+    var time = (now || 0) / 1000;
+    fcards.forEach(function(card, i){
+      var depth = parseFloat(card.getAttribute("data-depth")) || 20;
+      var bob = reduced ? 0 : Math.sin(time * 0.9 + i * 1.7) * 9;
+      var sway = reduced ? 0 : Math.cos(time * 0.7 + i * 2.3) * 3;
+      card.style.translate = (px * depth + sway) + "px " + (py * depth + bob) + "px";
+      card.style.rotate = (px * depth * 0.14) + "deg";
+    });
+  })(0);
+
+  var copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", function(ev){
+    var email = "nietocambronfernandoemiliano@gmail.com";
+    function done(){
+      copyBtn.textContent = "✓ ¡Copiado!";
+      for (var i = 0; i < 16; i++){
+        var p = document.createElement("span");
+        p.className = "particle"; p.textContent = ["✦","🐧","•"][i % 3];
+        p.style.left = ev.clientX + "px"; p.style.top = ev.clientY + "px";
+        p.style.color = "#ff8a3d";
+        var ang = (i / 16) * Math.PI * 2, dist = 60 + Math.random() * 60;
+        p.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+        p.style.setProperty("--dy", Math.sin(ang) * dist - 34 + "px");
+        document.body.appendChild(p);
+        setTimeout(function(el){ el.remove(); }, 900, p);
+      }
+      setTimeout(function(){ copyBtn.textContent = "Copiar mi correo"; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, done);
+    } else { done(); }
+  });
+</script>
+</body>
+</html>
